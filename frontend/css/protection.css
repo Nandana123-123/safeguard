@@ -1,0 +1,31 @@
+/* Browser Protection (parent) and Check-in (student) pages */
+.pair-code { font-size: 38px; font-weight: 700; letter-spacing: 6px; text-align: center; background: var(--soft-blue); color: #2b4fa3; border-radius: 16px; padding: 16px 10px; margin: 12px 0 6px; user-select: all; }
+.pair-wait { text-align: center; color: var(--muted); font-size: 13px; }
+.steps { margin: 10px 0 0 20px; color: var(--muted); font-size: 14.5px; }
+.steps li { margin: 8px 0; }
+.steps b { color: var(--text); }
+.promise { list-style: none; margin: 8px 0 0; padding: 0; }
+.promise li { padding: 6px 0 6px 28px; position: relative; font-size: 14.5px; color: var(--muted); }
+.promise li::before { content: "\2713"; position: absolute; left: 4px; color: #1b9a5b; font-weight: 700; }
+.promise.never li::before { content: "\2715"; color: #d6455d; }
+.sub-text { color: var(--muted); font-size: 14px; margin: 4px 0 8px; }
+.select { width: 100%; padding: 12px 14px; border: 2px solid #e4e6f5; border-radius: 12px; font-family: inherit; font-size: 15px; background: #fff; outline: none; }
+.select:focus { border-color: var(--purple); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+.ck-options { display: grid; gap: 10px; margin-top: 14px; }
+.ck-btn { text-align: left; background: #fff; border: 2px solid #e4e6f5; border-radius: 16px; padding: 14px 16px; cursor: pointer; font-family: inherit; color: var(--text); transition: .2s; width: 100%; }
+.ck-btn:hover { border-color: var(--purple); background: var(--soft-purple); }
+.ck-btn b { display: block; font-size: 15.5px; }
+.ck-btn span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.ck-foot { text-align: center; margin-top: 18px; font-size: 14px; }
+.ck-foot a { color: var(--purple); font-weight: 600; }
+.helpline-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; flex-wrap: wrap; }
+
+/* Weekly wellbeing bars */
+.bar-row { display: grid; grid-template-columns: 120px 1fr 36px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.bar-track { background: #eceefb; border-radius: 50px; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--gradient); border-radius: 50px; transition: width .5s; }
+.bar-count { text-align: right; color: var(--muted); }
+@media (max-width: 600px) { .bar-row { grid-template-columns: 96px 1fr 28px; } }

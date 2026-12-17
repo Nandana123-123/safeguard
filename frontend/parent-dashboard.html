@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Dashboard - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="dash">
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo">🛡️ SAFEGUARD</a>
+    <a class="side-link active" href="parent-dashboard.html">🏠 Overview</a>
+    <a class="side-link" href="parent-notifications.html">🔔 Notifications</a>
+    <a class="side-link" href="parent-contacts.html">🤝 Trusted Contacts</a>
+    <a class="side-link" href="parent-devices.html">🛡️ Browser Protection</a>
+    <a class="side-link" href="parent-insights.html">📊 Weekly Wellbeing</a>
+    <a class="side-link" href="parent-guidance.html">💬 Talking to your child</a>
+    <a class="side-link" href="face-lock.html">🔐 Face Lock</a>
+    <a class="side-link" href="parent-settings.html">⚙️ Account</a>
+    <div class="side-bottom">
+      <button class="side-link" id="logoutBtn">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Welcome, <span id="parentName">Parent</span> 👋</h1>
+        <p>Here is how your family's digital safety looks today.</p>
+      </div>
+      <button class="btn btn-primary" id="openAdd">➕ Add Child</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="icon">👧</div><div class="label">Registered Children</div><div class="value" id="statTotal">0</div></div>
+      <div class="stat"><div class="icon">🔗</div><div class="label">Connected Student Accounts</div><div class="value" id="statConnected">0</div></div>
+      <div class="stat"><div class="icon">🛡️</div><div class="label">Safety Status</div><div class="value good" id="statStatus">No active alerts</div></div>
+      <div class="stat"><div class="icon">🔔</div><div class="label">Recent Safety Alerts</div><div class="value" id="statAlerts">0</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>My Children</h2>
+      </div>
+      <div id="childArea"><div class="loading-box"><span class="spinner"></span></div></div>
+    </div>
+  </main>
+</div>
+
+<!-- Add child popup -->
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <h2>Add a Child</h2>
+    <p class="sub">We will create a private Safety ID that your child uses to log in.</p>
+    <div id="message" class="alert"></div>
+    <form id="addForm" novalidate>
+      <div class="form-group">
+        <label for="childName">Child's Name</label>
+        <input type="text" id="childName" placeholder="Child's full name" maxlength="60">
+      </div>
+      <div class="form-group">
+        <label for="childAge">Age (5 to 17)</label>
+        <input type="number" id="childAge" min="5" max="17" placeholder="Age">
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="childConsent">
+        <span>I am this child's parent or legal guardian and I consent to SAFEGUARD creating a safety profile for them.</span>
+      </label>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-outline" id="cancelAdd">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Create ID</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/parent.js"></script>
+</body>
+</html>

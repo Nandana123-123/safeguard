@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Am I Feeling? - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background:linear-gradient(160deg,#f6f9ff,#f5f1ff);min-height:100vh">
+<div class="page-narrow">
+  <a href="student-dashboard.html" class="back-link">← Back to my space</a>
+
+  <div class="panel">
+    <h1 style="margin-bottom:4px">How am I feeling today? 🌈</h1>
+    <p style="color:var(--muted)">There are no wrong answers. Pick the one that fits best.</p>
+
+    <div class="mood-grid" id="moodGrid"></div>
+
+    <label for="note" style="font-weight:500;font-size:14px">Want to write more? (optional)</label>
+    <textarea id="note" class="note-area" maxlength="300" placeholder="Only you can see this."></textarea>
+    <div class="char-count"><span id="count">0</span>/300</div>
+
+    <label class="help-check">
+      <input type="checkbox" id="needsHelp">
+      <span><b>I need help right now.</b> This will show you who to call, and let your parent know you need support.</span>
+    </label>
+
+    <div id="message" class="alert"></div>
+    <button class="btn btn-primary btn-full" id="saveBtn">Save my feeling</button>
+
+    <div class="kind-box" id="kindBox"></div>
+
+    <div class="help-box" id="helpBox">
+      <h3>💜 Please reach out now</h3>
+      <p>Talking to a real person can help. You are not in trouble.</p>
+      <div class="help-links">
+        <a href="tel:112" class="btn btn-primary btn-small">Call 112</a>
+        <a href="tel:1098" class="btn btn-primary btn-small">Call 1098</a>
+        <a href="tel:14416" class="btn btn-primary btn-small">Call 14416</a>
+        <a href="emergency-help.html" class="btn btn-outline btn-small">More help</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px">
+    <h2 style="margin-bottom:8px">My last feelings</h2>
+    <div id="history"><div class="loading-box"><span class="spinner"></span></div></div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/mood.js"></script>
+</body>
+</html>

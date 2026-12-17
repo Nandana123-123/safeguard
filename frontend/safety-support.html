@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Safety Space - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background:linear-gradient(160deg,#f6f9ff,#f5f1ff);min-height:100vh">
+<div class="page-narrow">
+  <a href="student-dashboard.html" class="back-link">← Back to my space</a>
+
+  <div class="intervene">
+    <h1 id="topTitle">My Safety Space 💜</h1>
+    <p id="topText">This is a calm place where you can find help, kind people and support any time.</p>
+    <div class="gentle" id="gentle"></div>
+    <div class="action-row">
+      <button class="btn btn-primary" id="btnTrusted">Talk to a Trusted Person</button>
+      <a class="btn btn-primary" href="emergency-help.html">Get Immediate Help</a>
+      <button class="btn btn-outline" id="btnListen">I Need Someone to Listen</button>
+    </div>
+    <div class="kind-box" id="listenMsg"></div>
+  </div>
+
+  <div class="panel" id="circle" style="margin-top:18px">
+    <h2 style="margin-bottom:6px">My Trusted Circle</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:6px">People your parent chose for you to turn to.</p>
+    <div id="circleList"><div class="loading-box"><span class="spinner"></span></div></div>
+  </div>
+
+  <!-- Simulation demo: open this page with ?demo=1 -->
+  <div class="panel" id="demo" style="display:none;margin-top:18px">
+    <div class="demo-banner">
+      <b>SIMULATION ONLY.</b> A website cannot watch what a child does on other sites or apps. Real monitoring needs the SAFEGUARD browser extension, which is a separate part. What you type here is checked and then thrown away, never saved. Alerts made here are labelled [Simulation].
+    </div>
+    <label for="demoText" style="font-weight:500;font-size:14px">Type a pretend search</label>
+    <textarea id="demoText" class="note-area" maxlength="500" placeholder="Pick an example below or type your own"></textarea>
+    <div class="chips" id="chips"></div>
+    <button class="btn btn-primary" id="runDemo">Run simulated check</button>
+    <div class="demo-result" id="demoResult" style="display:none"></div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/safety.js"></script>
+<script src="js/call.js"></script>
+</body>
+</html>

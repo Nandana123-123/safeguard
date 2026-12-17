@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talking to your child - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a href="index.html" class="logo">🛡️ SAFEGUARD</a>
+    <a class="side-link" href="parent-dashboard.html">🏠 Overview</a>
+    <a class="side-link" href="parent-notifications.html">🔔 Notifications</a>
+    <a class="side-link" href="parent-contacts.html">🤝 Trusted Contacts</a>
+    <a class="side-link" href="parent-devices.html">🛡️ Browser Protection</a>
+    <a class="side-link" href="parent-insights.html">📊 Weekly Wellbeing</a>
+    <a class="side-link active" href="parent-guidance.html">💬 Talking to your child</a>
+    <a class="side-link" href="face-lock.html">🔐 Face Lock</a>
+    <a class="side-link" href="parent-settings.html">⚙️ Account</a>
+    <div class="side-bottom"><button class="side-link" id="logoutBtn">🚪 Logout</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Talking to your child</h1>
+        <p>If an alert came in, a calm and kind first conversation helps the most.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2 style="margin-bottom:8px">Before you talk</h2>
+        <ol class="steps">
+          <li>Take a breath. Your child is more likely to open up if you are calm.</li>
+          <li>Pick a private, quiet time, not in front of friends or in a rush.</li>
+          <li>Read the alert, but don't ask your child to show you their screen or searches.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:8px">Things that help</h2>
+        <ul class="promise">
+          <li>"I'm not angry. I just want to know how you're doing."</li>
+          <li>"You won't be in trouble for telling me the truth."</li>
+          <li>Listen more than you talk. Let silences be okay.</li>
+          <li>Thank them for telling you, even if it was hard.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:20px">
+      <div class="panel">
+        <h2 style="margin-bottom:8px">Things to avoid</h2>
+        <ul class="promise never">
+          <li>Taking their phone or computer away as a first reaction</li>
+          <li>Shouting, blaming, or saying "I told you so"</li>
+          <li>Promising to keep secrets you may need to break for their safety</li>
+          <li>Pushing for every detail straight away</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:8px">If you're worried they may be in danger</h2>
+        <p style="color:var(--muted);font-size:14.5px;margin-bottom:10px">
+          Don't wait. Call <b>112</b> for an emergency. For advice, call Child Helpline <b>1098</b>
+          or Tele-MANAS <b>14416</b>. Stay with your child until help arrives.
+        </p>
+        <p style="color:var(--muted);font-size:14.5px">
+          SAFEGUARD cannot see your child's situation. It can only flag a concern, so a real conversation is essential.
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script>
+  if (!Auth.token() || Auth.user().role === "student") window.location.href = "parent-login.html";
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    Auth.clear();
+    window.location.href = "parent-login.html";
+  });
+</script>
+</body>
+</html>

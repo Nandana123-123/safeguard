@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Wellbeing - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/protection.css">
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a href="index.html" class="logo">🛡️ SAFEGUARD</a>
+    <a class="side-link" href="parent-dashboard.html">🏠 Overview</a>
+    <a class="side-link" href="parent-notifications.html">🔔 Notifications</a>
+    <a class="side-link" href="parent-contacts.html">🤝 Trusted Contacts</a>
+    <a class="side-link" href="parent-devices.html">🛡️ Browser Protection</a>
+    <a class="side-link active" href="parent-insights.html">📊 Weekly Wellbeing</a>
+    <a class="side-link" href="parent-guidance.html">💬 Talking to your child</a>
+    <a class="side-link" href="face-lock.html">🔐 Face Lock</a>
+    <a class="side-link" href="parent-settings.html">⚙️ Account</a>
+    <div class="side-bottom"><button class="side-link" id="logoutBtn">🚪 Logout</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Weekly Wellbeing</h1>
+        <p>The last 7 days, as counts only. Your child's private notes are never shown.</p>
+      </div>
+    </div>
+    <div id="area"><div class="loading-box"><span class="spinner"></span></div></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script>
+  if (!Auth.token() || Auth.user().role === "student") window.location.href = "parent-login.html";
+
+  const LABELS = {
+    happy: "😊 Happy", excited: "🤩 Excited", confused: "😕 Confused",
+    worried: "😟 Worried", sad: "😢 Sad", angry: "😠 Angry", lonely: "🥺 Lonely"
+  };
+
+  function toast(text) {
+    const t = document.getElementById("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  function renderChild(c) {
+    const card = document.createElement("div");
+    card.className = "panel";
+    card.style.marginBottom = "20px";
+
+    const title = document.createElement("h2");
+    title.style.marginBottom = "6px";
+    title.textContent = c.student_name;
+
+    const summary = document.createElement("p");
+    summary.style.cssText = "color:var(--muted);font-size:15px;margin-bottom:14px";
+    summary.textContent = c.summary;
+
+    const stats = document.createElement("div");
+    stats.className = "stats";
+    stats.style.marginBottom = "14px";
+    [
+      ["Check-ins", c.total_checkins],
+      ["Asked for help", c.help_requests],
+      ["Alerts", c.alerts]
+    ].forEach(([label, value]) => {
+      const box = document.createElement("div");
+      box.className = "stat";
+      const l = document.createElement("div"); l.className = "label"; l.textContent = label;
+      const v = document.createElement("div"); v.className = "value"; v.textContent = value;
+      box.append(l, v);
+      stats.appendChild(box);
+    });
+
+    const bars = document.createElement("div");
+    const max = Math.max(1, ...Object.values(c.counts));
+    Object.keys(LABELS).forEach(key => {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      const name = document.createElement("span");
+      name.className = "bar-name";
+      name.textContent = LABELS[key];
+      const track = document.createElement("div");
+      track.className = "bar-track";
+      const fill = document.createElement("div");
+      fill.className = "bar-fill";
+      fill.style.width = Math.round((c.counts[key] / max) * 100) + "%";
+      track.appendChild(fill);
+      const n = document.createElement("span");
+      n.className = "bar-count";
+      n.textContent = c.counts[key];
+      row.append(name, track, n);
+      bars.appendChild(row);
+    });
+
+    card.append(title, summary, stats, bars);
+    return card;
+  }
+
+  async function load() {
+    const area = document.getElementById("area");
+    try {
+      const res = await api("/api/insights/mood-summary");
+      area.innerHTML = "";
+      if (res.data.length === 0) {
+        area.innerHTML = '<div class="empty"><div class="big">📊</div><p>Add a child to see their weekly wellbeing here.</p></div>';
+        return;
+      }
+      res.data.forEach(c => area.appendChild(renderChild(c)));
+    } catch (err) {
+      if (err.status === 401) { Auth.clear(); window.location.href = "parent-login.html"; return; }
+      area.innerHTML = '<div class="empty"><p>Could not load the weekly summary.</p></div>';
+      toast(err.message);
+    }
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    Auth.clear();
+    window.location.href = "parent-login.html";
+  });
+
+  load();
+</script>
+</body>
+</html>

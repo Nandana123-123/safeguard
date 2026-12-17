@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Safety Guide - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background:linear-gradient(160deg,#f6f9ff,#f5f1ff);min-height:100vh">
+<div class="student-wrap">
+  <a href="student-dashboard.html" class="back-link">← Back to my space</a>
+
+  <div class="hello-card" style="margin-bottom:20px">
+    <h1>📚 Digital Safety Guide</h1>
+    <p>Simple tips to stay safe, smart and kind online.</p>
+  </div>
+
+  <div class="panel">
+    <div class="guide-progress">
+      <div class="bar"><div class="fill" id="barFill"></div></div>
+      <small id="barText">0 of 8 lessons read</small>
+    </div>
+    <input type="text" id="search" class="guide-search" placeholder="🔍 Search a topic, like passwords or bullying">
+    <div id="lessons"></div>
+  </div>
+
+  <div class="panel" style="margin-top:20px">
+    <h2 style="margin-bottom:4px">🎯 Check Yourself</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:14px">Six quick questions. There is no pressure, and nobody sees your score.</p>
+    <div id="quiz"></div>
+    <div class="kind-box" id="quizResult"></div>
+    <button class="btn btn-outline btn-small" id="retryQuiz" style="margin-top:12px;display:none">Try again</button>
+  </div>
+
+  <div class="panel" style="margin-top:20px;text-align:center">
+    <h2 style="margin-bottom:6px">Need help with something?</h2>
+    <p style="color:var(--muted);font-size:14px">You are never in trouble for asking. Tell a trusted adult, or choose one of these:</p>
+    <div class="action-row">
+      <a class="btn btn-primary" href="safety-support.html">💬 Talk to Someone</a>
+      <a class="btn btn-primary" href="emergency-help.html">🚨 Emergency Help</a>
+      <button class="btn btn-outline" id="reportBtn">📝 Report Something</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/guide.js"></script>
+</body>
+</html>

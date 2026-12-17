@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trusted Contacts - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a href="index.html" class="logo">🛡️ SAFEGUARD</a>
+    <a class="side-link" href="parent-dashboard.html">🏠 Overview</a>
+    <a class="side-link" href="parent-notifications.html">🔔 Notifications</a>
+    <a class="side-link active" href="parent-contacts.html">🤝 Trusted Contacts</a>
+    <a class="side-link" href="parent-devices.html">🛡️ Browser Protection</a>
+    <a class="side-link" href="parent-insights.html">📊 Weekly Wellbeing</a>
+    <a class="side-link" href="parent-guidance.html">💬 Talking to your child</a>
+    <a class="side-link" href="face-lock.html">🔐 Face Lock</a>
+    <a class="side-link" href="parent-settings.html">⚙️ Account</a>
+    <div class="side-bottom"><button class="side-link" id="logoutBtn">🚪 Logout</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Trusted Contacts</h1>
+        <p>Family and trusted adults your child can turn to. Mark the ones to use in an emergency.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <h2 style="margin-bottom:12px">Add a contact</h2>
+      <div id="message" class="alert"></div>
+      <form id="contactForm" novalidate>
+        <div class="inline-form">
+          <div class="form-group"><label for="cName">Name</label><input type="text" id="cName" maxlength="60" placeholder="Full name"></div>
+          <div class="form-group"><label for="cRel">Relationship</label><input type="text" id="cRel" maxlength="40" placeholder="Aunt, teacher, neighbour..."></div>
+          <div class="form-group"><label for="cPhone">Mobile number</label><input type="tel" id="cPhone" placeholder="10-digit mobile number"></div>
+          <label class="checkbox-row" style="align-self:end"><input type="checkbox" id="cEmergency"><span>Emergency contact</span></label>
+          <div class="full"><button type="submit" class="btn btn-primary" id="submitBtn">Save Contact</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin-bottom:8px">My contacts</h2>
+      <div id="list"><div class="loading-box"><span class="spinner"></span></div></div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/contacts.js"></script>
+</body>
+</html>

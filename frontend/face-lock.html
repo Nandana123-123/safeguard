@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Lock - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background:linear-gradient(160deg,#f6f9ff,#f5f1ff);min-height:100vh">
+<div class="page-narrow">
+  <a href="parent-dashboard.html" class="back-link" id="backLink">← Back</a>
+
+  <div class="hello-card" style="margin-bottom:20px">
+    <h1>🔐 Face Lock</h1>
+    <p>Log in faster with your device's face, fingerprint or screen lock.</p>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-bottom:8px">How it works</h2>
+    <ul class="tips">
+      <li>Your own device checks your face, fingerprint or screen lock.</li>
+      <li>SAFEGUARD never sees or saves your face or fingerprint. We only keep a secure key.</li>
+      <li>Your password or PIN still works as a backup.</li>
+      <li>Only use Face Lock on a device that belongs to you.</li>
+    </ul>
+    <div class="kind-box show" id="supportBox">Checking this device...</div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h2 style="margin-bottom:10px">Set up on this device</h2>
+    <div id="message" class="alert"></div>
+    <div class="form-group">
+      <label for="deviceName">Name this device (optional)</label>
+      <input type="text" id="deviceName" maxlength="40" placeholder="My laptop, My phone...">
+    </div>
+    <button class="btn btn-primary" id="setupBtn">Turn on Face Lock</button>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h2 style="margin-bottom:6px">My devices</h2>
+    <div id="list"><div class="loading-box"><span class="spinner"></span></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/passkey.js"></script>
+<script src="js/facelock.js"></script>
+</body>
+</html>

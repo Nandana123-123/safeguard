@@ -1,0 +1,14 @@
+# Secrets: never upload these
+.env
+backend/.env
+
+# Python
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+
+# Editor and system
+.vscode/
+.DS_Store
+Thumbs.db

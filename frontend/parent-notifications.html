@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a href="index.html" class="logo">🛡️ SAFEGUARD</a>
+    <a class="side-link" href="parent-dashboard.html">🏠 Overview</a>
+    <a class="side-link active" href="parent-notifications.html">🔔 Notifications</a>
+    <a class="side-link" href="parent-contacts.html">🤝 Trusted Contacts</a>
+    <a class="side-link" href="parent-devices.html">🛡️ Browser Protection</a>
+    <a class="side-link" href="parent-insights.html">📊 Weekly Wellbeing</a>
+    <a class="side-link" href="parent-guidance.html">💬 Talking to your child</a>
+    <a class="side-link" href="face-lock.html">🔐 Face Lock</a>
+    <a class="side-link" href="parent-settings.html">⚙️ Account</a>
+    <div class="side-bottom"><button class="side-link" id="logoutBtn">🚪 Logout</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Notifications</h1>
+        <p>We only alert you about things that really matter. Private details are never shown.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div id="list"><div class="loading-box"><span class="spinner"></span></div></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2 style="margin-bottom:8px">Safety event history</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:8px">Only the type and seriousness are shown, never what your child searched for or wrote.</p>
+      <div id="events"><div class="loading-box"><span class="spinner"></span></div></div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

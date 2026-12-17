@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-side">
+      <h2>One last step ✉️</h2>
+      <p>We check your email so only real parents can protect real children, and so you can always recover your account.</p>
+      <ul>
+        <li>✔ Your code works for 10 minutes</li>
+        <li>✔ Check your spam folder too</li>
+      </ul>
+    </div>
+
+    <div class="auth-form-wrap">
+      <h1>Verify your email</h1>
+      <p class="sub" id="sentTo">We sent a 6-digit code to your email.</p>
+
+      <div id="message" class="alert"></div>
+
+      <form id="verifyForm" novalidate>
+        <div class="form-group">
+          <label for="code">6-digit code</label>
+          <input type="text" id="code" class="code-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Verify and continue</button>
+      </form>
+
+      <p class="auth-links">Did not get it? <a href="#" id="resend">Send a new code</a> <span id="timer"></span></p>
+      <p class="auth-links">Wrong email? <a href="parent-register.html">Start again</a></p>
+      <a href="parent-login.html" class="back-home">← Back to login</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/recovery.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Help - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body style="background:linear-gradient(160deg,#f6f9ff,#f5f1ff);min-height:100vh">
+<div class="page-narrow">
+  <a href="index.html" class="back-link" id="backLink">← Back</a>
+
+  <div class="emerg-banner">
+    <h1>You are not alone 💜</h1>
+    <p>Your life is valuable. You deserve support. Please reach out to someone you trust.</p>
+  </div>
+
+  <div class="helpline">
+    <div><h3>112 · Emergency Response</h3><p>If you or someone else is in danger right now.</p></div>
+    <a href="tel:112" class="btn btn-primary">📞 Call 112</a>
+  </div>
+  <div class="helpline">
+    <div><h3>1098 · Child Helpline</h3><p>Free, for any child who needs help or someone to talk to.</p></div>
+    <a href="tel:1098" class="btn btn-primary">📞 Call 1098</a>
+  </div>
+  <div class="helpline">
+    <div><h3>14416 · Tele-MANAS</h3><p>Free mental health support from trained counsellors.</p></div>
+    <a href="tel:14416" class="btn btn-primary">📞 Call 14416</a>
+  </div>
+
+  <div class="panel" style="margin-top:20px">
+    <h2 style="margin-bottom:8px">Reach out to someone you trust</h2>
+    <ul class="tips">
+      <li>Tell a parent, grandparent, older sibling, teacher or school counsellor how you feel.</li>
+      <li>You can say: "I am not feeling okay and I need to talk."</li>
+      <li>If the first person does not listen, try another one. You deserve to be heard.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/call.js"></script>
+<script>
+  // Take the student back to their space if logged in
+  if (Auth.token()) {
+    const back = document.getElementById("backLink");
+    back.href = "student-dashboard.html";
+    back.textContent = "← Back to my space";
+  }
+</script>
+</body>
+</html>

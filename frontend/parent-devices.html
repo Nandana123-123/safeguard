@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Protection - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/protection.css">
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a href="index.html" class="logo">🛡️ SAFEGUARD</a>
+    <a class="side-link" href="parent-dashboard.html">🏠 Overview</a>
+    <a class="side-link" href="parent-notifications.html">🔔 Notifications</a>
+    <a class="side-link" href="parent-contacts.html">🤝 Trusted Contacts</a>
+    <a class="side-link active" href="parent-devices.html">🛡️ Browser Protection</a>
+    <a class="side-link" href="parent-insights.html">📊 Weekly Wellbeing</a>
+    <a class="side-link" href="parent-guidance.html">💬 Talking to your child</a>
+    <a class="side-link" href="face-lock.html">🔐 Face Lock</a>
+    <a class="side-link" href="parent-settings.html">⚙️ Account</a>
+    <div class="side-bottom"><button class="side-link" id="logoutBtn">🚪 Logout</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Browser Protection</h1>
+        <p>If your child searches for something that may mean they need support, SAFEGUARD checks in with them and lets you know.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2 style="margin-bottom:6px">What it does</h2>
+        <ul class="promise">
+          <li>Checks searches and AI chat messages on your child's Chrome browser, on their device</li>
+          <li>Opens SAFEGUARD, asks for Face Lock, then asks how they feel and offers help</li>
+          <li>Sends you an alert: urgent ones at once, milder ones only after a pattern</li>
+        </ul>
+        <h2 style="margin:16px 0 6px">What it never does</h2>
+        <ul class="promise never">
+          <li>Save or send what your child searched or typed</li>
+          <li>Show you their searches (you only see a type and a level)</li>
+          <li>Work in secret. Your child can see it, and you should tell them</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-bottom:6px">Connect a browser</h2>
+        <div id="message" class="alert"></div>
+        <div class="form-group">
+          <label for="childSelect">Which child?</label>
+          <select id="childSelect" class="select"></select>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="informed">
+          <span>I have told my child about this protection and why it is there.</span>
+        </label>
+        <button class="btn btn-primary" id="makeCode">Create pairing code</button>
+
+        <div id="codeBox" style="display:none">
+          <div class="pair-code" id="codeText"></div>
+          <p class="pair-wait" id="codeWait"></p>
+          <ol class="steps">
+            <li>On your child's computer, open Chrome and install the SAFEGUARD extension.</li>
+            <li>Click the SAFEGUARD icon in Chrome's toolbar.</li>
+            <li>Website address: <b id="siteText"></b></li>
+            <li>Type the pairing code above and click <b>Connect this browser</b>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2 style="margin-bottom:6px">Connected browsers</h2>
+      <div id="list"><div class="loading-box"><span class="spinner"></span></div></div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/devices.js"></script>
+</body>
+</html>

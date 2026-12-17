@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SAFEGUARD</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+    body { width: 340px; margin: 0; padding: 18px; background: #f6f9ff; color: #2d3250; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p { font-size: 13px; color: #6b7194; margin: 6px 0 12px; line-height: 1.45; }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; }
+    input { width: 100%; padding: 10px 12px; border: 2px solid #e4e6f5; border-radius: 10px; font-size: 14px; outline: none; }
+    input:focus { border-color: #8b6df0; }
+    .code { text-align: center; letter-spacing: 4px; font-size: 18px; text-transform: uppercase; }
+    button { width: 100%; margin-top: 12px; padding: 11px; border: none; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; background: linear-gradient(135deg, #5b8def, #8b6df0); color: #fff; }
+    button.light { background: #fff; color: #8b6df0; border: 2px solid #8b6df0; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .msg { display: none; padding: 9px 11px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
+    .msg.show { display: block; }
+    .err { background: #ffe9ec; color: #b3261e; }
+    .good { background: #e5f8ee; color: #1b7a47; }
+    .box { background: #eaf1ff; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #2b4fa3; margin-top: 10px; line-height: 1.45; }
+    .on { font-size: 15px; font-weight: 700; color: #1b7a47; }
+  </style>
+</head>
+<body>
+  <h1>🛡️ SAFEGUARD</h1>
+
+  <div id="pairView">
+    <p>Ask your parent to create a pairing code in their SAFEGUARD dashboard (Browser Protection), then type it here.</p>
+    <label for="site">SAFEGUARD website address</label>
+    <input id="site" type="text" value="http://localhost:8000" autocomplete="off">
+    <label for="code">Pairing code</label>
+    <input id="code" class="code" type="text" maxlength="9" placeholder="ABCD-2345" autocomplete="off">
+    <button id="pairBtn">Connect this browser</button>
+  </div>
+
+  <div id="doneView" style="display:none">
+    <div class="on" id="status">Protection is on</div>
+    <p id="who"></p>
+    <div class="box">
+      <b>What this does:</b> if a search or a chat message may mean you need support, SAFEGUARD checks in with you and may let your parent know.<br>
+      <b>What it never does:</b> it never saves or sends what you type. Only a level (like "needs attention") is shared.
+    </div>
+    <button id="openBtn">Open my SAFEGUARD space</button>
+    <button class="light" id="testBtn">Run a test (shows what happens)</button>
+  </div>
+
+  <div id="msg" class="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

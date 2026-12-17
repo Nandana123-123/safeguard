@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-side">
+      <h2>Hi there! 👋</h2>
+      <p>This is your safe space. You are important, and you are never alone.</p>
+      <ul>
+        <li>✔ Share how you feel</li>
+        <li>✔ Find help any time</li>
+        <li>✔ Stay safe online</li>
+      </ul>
+    </div>
+
+    <div class="auth-form-wrap">
+      <h1 id="formTitle">Student Login</h1>
+      <p class="sub" id="formSub">Enter the Safety ID your parent gave you and your PIN.</p>
+
+      <div id="message" class="alert"></div>
+
+      <form id="studentForm" novalidate>
+        <div class="form-group">
+          <label for="safetyId">Your Safety ID</label>
+          <input type="text" id="safetyId" placeholder="SG-XXXXXX" maxlength="9" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="pin" id="pinLabel">Your PIN</label>
+          <input type="password" id="pin" inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="off">
+        </div>
+        <div class="form-group" id="confirmGroup" style="display:none">
+          <label for="confirmPin">Type your PIN again</label>
+          <input type="password" id="confirmPin" inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Log In</button>
+      </form>
+
+      <div id="faceBox" style="display:none">
+        <div class="divider"><span>or</span></div>
+        <button type="button" class="btn btn-outline btn-full" id="faceLoginBtn" data-role="student">🔐 Use Face Lock</button>
+        <p class="face-note">Type your Safety ID above first. Then use your face, fingerprint or screen lock. You turn it on from your dashboard after logging in with your PIN.</p>
+      </div>
+
+      <p class="auth-links"><a href="#" id="toggleSetup">First time here? Create your PIN</a></p>
+      <p class="auth-links">Are you a parent? <a href="parent-login.html">Parent login</a></p>
+      <a href="index.html" class="back-home">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/student.js"></script>
+<script src="js/passkey.js"></script>
+<script src="js/autoface.js"></script>
+</body>
+</html>

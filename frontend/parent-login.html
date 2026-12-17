@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Login - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-side">
+      <h2>Welcome back 👋</h2>
+      <p>Log in to see your children's profiles, safety notifications and settings.</p>
+      <ul>
+        <li>✔ Student profiles and Safety IDs</li>
+        <li>✔ Notification history</li>
+        <li>✔ Trusted contacts</li>
+      </ul>
+    </div>
+
+    <div class="auth-form-wrap">
+      <h1>Parent Login</h1>
+      <p class="sub">Enter your email and password.</p>
+
+      <div id="message" class="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Your password" required>
+        </div>
+        <a href="#" class="forgot" id="forgotLink">Forgot password?</a>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Log In</button>
+      </form>
+
+      <div id="faceBox" style="display:none">
+        <div class="divider"><span>or</span></div>
+        <button type="button" class="btn btn-outline btn-full" id="faceLoginBtn" data-role="parent">🔐 Log in with Face Lock</button>
+        <p class="face-note">Uses your device's face, fingerprint or screen lock. Turn it on first from the Face Lock page after you log in.</p>
+      </div>
+
+      <p class="auth-links">New here? <a href="parent-register.html">Create an account</a></p>
+      <a href="index.html" class="back-home">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/passkey.js"></script>
+</body>
+</html>

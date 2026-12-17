@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checking in - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/protection.css">
+</head>
+<body style="background:linear-gradient(160deg,#f6f9ff,#f5f1ff);min-height:100vh">
+<div class="page-narrow">
+
+  <div class="intervene">
+    <h1>Hey, we're here for you 💜</h1>
+    <p>Sometimes life can feel overwhelming. You don't have to face everything alone. Your feelings matter.</p>
+    <div class="gentle" id="gentle"></div>
+  </div>
+
+  <div class="panel" id="step1" style="margin-top:18px">
+    <h2 style="margin-bottom:4px">How are you feeling right now?</h2>
+    <p class="sub-text">Pick the one that fits best. There are no wrong answers.</p>
+    <div class="mood-grid" id="moodGrid"></div>
+    <div id="message" class="alert"></div>
+  </div>
+
+  <div class="panel" id="step2" style="display:none;margin-top:18px">
+    <h2 style="margin-bottom:8px">Would you like some help?</h2>
+    <div class="kind-box show" id="moodReply"></div>
+
+    <div class="ck-options">
+      <button class="ck-btn" id="listenBtn"><b>Yes, I'd like someone to listen</b><span>We will let a trusted adult know that you want to talk.</span></button>
+      <button class="ck-btn" id="circleBtn"><b>Call someone I trust</b><span>See the people in your Trusted Circle.</span></button>
+      <button class="ck-btn" id="helplineBtn"><b>Show me the free helplines</b><span>Trained people are ready to listen, any time.</span></button>
+      <button class="ck-btn" id="okBtn"><b>I'm okay for now</b><span>You can come back any time.</span></button>
+    </div>
+
+    <div class="kind-box" id="result" style="margin-top:14px"></div>
+    <div id="circleList" style="display:none;margin-top:10px"></div>
+
+    <div class="help-box" id="helpBox">
+      <h3>💜 Free help, any time</h3>
+      <p>Your life is valuable. You deserve support. Please reach out to someone you trust.</p>
+      <div class="helpline-row"><span><b>112</b> · Emergency Response</span><a class="btn btn-primary btn-small" href="tel:112">Call 112</a></div>
+      <div class="helpline-row"><span><b>1098</b> · Child Helpline</span><a class="btn btn-primary btn-small" href="tel:1098">Call 1098</a></div>
+      <div class="helpline-row"><span><b>14416</b> · Tele-MANAS</span><a class="btn btn-primary btn-small" href="tel:14416">Call 14416</a></div>
+    </div>
+  </div>
+
+  <p class="ck-foot"><a href="student-dashboard.html">Go to my space</a></p>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/checkin.js"></script>
+<script src="js/call.js"></script>
+</body>
+</html>

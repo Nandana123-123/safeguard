@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings - SAFEGUARD</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/protection.css">
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <a href="index.html" class="logo">🛡️ SAFEGUARD</a>
+    <a class="side-link" href="parent-dashboard.html">🏠 Overview</a>
+    <a class="side-link" href="parent-notifications.html">🔔 Notifications</a>
+    <a class="side-link" href="parent-contacts.html">🤝 Trusted Contacts</a>
+    <a class="side-link" href="parent-devices.html">🛡️ Browser Protection</a>
+    <a class="side-link" href="parent-insights.html">📊 Weekly Wellbeing</a>
+    <a class="side-link" href="parent-guidance.html">💬 Talking to your child</a>
+    <a class="side-link" href="face-lock.html">🔐 Face Lock</a>
+    <a class="side-link active" href="parent-settings.html">⚙️ Account</a>
+    <div class="side-bottom"><button class="side-link" id="logoutBtn">🚪 Logout</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Account</h1>
+        <p>Manage your account and your family's data.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="max-width:640px">
+      <h2 style="margin-bottom:6px">Close my account</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:12px">
+        This permanently deletes your account, every child profile, mood records, safety alerts,
+        trusted contacts, connected browsers and Face Lock devices. It cannot be undone.
+      </p>
+      <div id="message" class="alert"></div>
+      <form id="closeForm" novalidate>
+        <div class="form-group">
+          <label for="password">Type your password to confirm</label>
+          <input type="password" id="password" placeholder="Your password">
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="sure">
+          <span>I understand that this cannot be undone, and that all my children's data will be deleted.</span>
+        </label>
+        <button type="submit" class="btn btn-danger" id="closeBtn" style="background:#fff;color:#b3261e;border:2px solid #f3c6c2">Close my account</button>
+      </form>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script>
+  if (!Auth.token() || Auth.user().role === "student") window.location.href = "parent-login.html";
+
+  const msg = document.getElementById("message");
+  function showMsg(text) { msg.textContent = text; msg.className = "alert show alert-error"; }
+
+  document.getElementById("closeForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const password = document.getElementById("password").value;
+    if (!password) return showMsg("Please type your password to confirm.");
+    if (!document.getElementById("sure").checked) return showMsg("Please tick the box to confirm you understand.");
+    if (!confirm("Are you sure? This permanently deletes your account and all your children's data.")) return;
+
+    const btn = document.getElementById("closeBtn");
+    btn.disabled = true;
+    try {
+      const res = await api("/api/auth/parent/close-account", "POST", { password });
+      Auth.clear();
+      msg.textContent = res.message + " Goodbye for now.";
+      msg.className = "alert show alert-success";
+      setTimeout(() => (window.location.href = "index.html"), 2000);
+    } catch (err) {
+      if (err.status === 401 && /session|log in/i.test(err.message)) { Auth.clear(); window.location.href = "parent-login.html"; return; }
+      showMsg(err.message);
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    Auth.clear();
+    window.location.href = "parent-login.html";
+  });
+</script>
+</body>
+</html>
